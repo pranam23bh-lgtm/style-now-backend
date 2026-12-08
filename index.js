@@ -46,6 +46,7 @@ function writeJson(file, data) {
 }
 
 app.get('/', (req, res) => {
+  const orders = readJson(ORDERS_FILE);
   res.json({
     ok: true,
     service: 'STYLE now API',
@@ -54,7 +55,9 @@ app.get('/', (req, res) => {
       '/api/products',
       '/api/products/:id',
       '/api/orders'
-    ]
+    ],
+    orderCount: orders.length,
+    orders
   });
 });
 
@@ -99,7 +102,8 @@ app.delete('/api/products/:id', (req, res) => {
 });
 
 app.get('/api/orders', (req, res) => {
-  res.json({ orders: readJson(ORDERS_FILE) });
+  const orders = readJson(ORDERS_FILE);
+  res.json({ count: orders.length, orders });
 });
 
 app.post('/api/orders', (req, res) => {
