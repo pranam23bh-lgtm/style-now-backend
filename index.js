@@ -32,13 +32,31 @@ function ensureFiles() {
 
 function readJson(file) {
   ensureFiles();
-  return JSON.parse(fs.readFileSync(file, 'utf8') || '[]');
+  try {
+    const raw = fs.readFileSync(file, 'utf8').trim();
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
 }
 
 function writeJson(file, data) {
   ensureFiles();
   fs.writeFileSync(file, JSON.stringify(data, null, 2), 'utf8');
 }
+
+app.get('/', (req, res) => {
+  res.json({
+    ok: true,
+    service: 'STYLE now API',
+    endpoints: [
+      '/api/health',
+      '/api/products',
+      '/api/products/:id',
+      '/api/orders'
+    ]
+  });
+});
 
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, service: 'STYLE now API' });
